@@ -1,0 +1,542 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--color-background-primary);color:var(--color-text-primary)}
+.r{padding:0 2rem}
+.cover{background:#0d1b2a;color:#fff;padding:2.5rem 2rem 2rem;margin-bottom:0}
+.cover-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#7eb8e8;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.cover-tag::before{content:'';display:inline-block;width:24px;height:2px;background:#378ADD}
+.cover-h{font-family:'DM Serif Display',serif;font-size:2.1rem;line-height:1.2;color:#fff;margin-bottom:.5rem}
+.cover-sub{font-size:14px;color:#8eb4d0;font-weight:300;line-height:1.6;max-width:500px;margin-bottom:1.5rem}
+.cover-divider{border:none;border-top:1px solid rgba(255,255,255,.12);margin:1.25rem 0}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.cover-meta-item label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a87ab;display:block;margin-bottom:2px}
+.cover-meta-item span{font-size:13px;color:#c8dff0;font-weight:400}
+.cover-author{display:flex;align-items:center;gap:12px;padding:.9rem 1rem;background:rgba(55,138,221,.15);border:0.5px solid rgba(55,138,221,.3);border-radius:8px;margin-top:1.25rem}
+.cover-avatar{width:44px;height:44px;border-radius:50%;background:#185FA5;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:15px;color:#E6F1FB;flex-shrink:0}
+.cover-author-info label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a87ab;display:block}
+.cover-author-info strong{font-size:14px;color:#fff;font-weight:500}
+.cover-author-info span{font-size:11px;color:#7eb8e8}
+.section{padding:1.75rem 2rem}
+.section+.section{border-top:0.5px solid var(--color-border-tertiary)}
+.sec-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#185FA5;margin-bottom:.3rem;font-weight:500}
+.sec-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--color-text-primary);margin-bottom:1.25rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.kpi{background:var(--color-background-secondary);border-radius:8px;padding:.9rem 1rem}
+.kpi-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem}
+.kpi-val{font-family:'DM Serif Display',serif;font-size:1.45rem;color:var(--color-text-primary);line-height:1.1}
+.kpi-note{font-size:11px;color:var(--color-text-tertiary);margin-top:.2rem}
+.kpi-accent{border-left:3px solid #185FA5;border-radius:0 8px 8px 0}
+.chart-wrap{position:relative;width:100%}
+.chart-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+@media(max-width:500px){.two,.three{grid-template-columns:1fr}.cover-meta{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:.75rem;font-size:12px;color:var(--color-text-secondary)}
+.legend span{display:flex;align-items:center;gap:5px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.bar-lbl{font-size:12px;min-width:82px;color:var(--color-text-primary)}
+.bar-track{flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-pct{font-size:12px;color:var(--color-text-secondary);min-width:38px;text-align:right}
+.bar-note{font-size:11px;color:var(--color-text-tertiary);min-width:90px}
+.salary-table{width:100%;border-collapse:collapse;font-size:13px}
+.salary-table th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-secondary);padding:.45rem .5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.salary-table td{padding:.55rem .5rem;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle}
+.salary-table tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500}
+.pill-blue{background:#E6F1FB;color:#0C447C}
+.pill-green{background:#EAF3DE;color:#27500A}
+.pill-amber{background:#FAEEDA;color:#633806}
+.pill-red{background:#FCEBEB;color:#791F1F}
+.chal-row{display:flex;gap:12px;align-items:flex-start;padding:.7rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.chal-row:last-child{border-bottom:none}
+.sev-ring{width:38px;height:38px;flex-shrink:0}
+.chal-body{}
+.chal-title{font-size:13px;font-weight:500;margin-bottom:.15rem}
+.chal-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.adv-card{background:var(--color-background-secondary);border-radius:8px;padding:.85rem 1rem}
+.adv-icon{font-size:18px;color:#185FA5;margin-bottom:.4rem}
+.adv-title{font-size:13px;font-weight:500;margin-bottom:.25rem}
+.adv-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.forecast-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.fc-card{background:var(--color-background-secondary);border-radius:8px;padding:.85rem 1rem;text-align:center}
+.fc-year{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:.3rem}
+.fc-val{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--color-text-primary)}
+.fc-label{font-size:11px;color:var(--color-text-tertiary);margin-top:.2rem}
+.fc-card.highlight{background:#E6F1FB;border:0.5px solid #B5D4F4}
+.fc-card.highlight .fc-year{color:#185FA5}
+.fc-card.highlight .fc-val{color:#0C447C}
+.fc-card.highlight .fc-label{color:#185FA5}
+.report-footer{background:#0d1b2a;color:#7eb8e8;font-size:11px;padding:1.25rem 2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center}
+.report-footer strong{color:#c8dff0}
+.watermark{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.donut-wrap{display:flex;flex-direction:column;align-items:center}
+.donut-title{font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:.5rem;text-transform:uppercase;letter-spacing:.07em}
+.market-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.mkt-pill{padding:4px 10px;border-radius:4px;font-size:12px;font-weight:500}
+.prog-bar-section{margin-bottom:.5rem}
+.prog-label-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.prog-label-row span:first-child{color:var(--color-text-primary);font-weight:500}
+.prog-label-row span:last-child{color:var(--color-text-secondary)}
+.prog-track{height:7px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px}
+.prepared-banner{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:8px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.banner-avatar{width:40px;height:40px;border-radius:50%;background:#185FA5;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:14px;color:#E6F1FB;flex-shrink:0}
+.banner-text label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#185FA5;display:block}
+.banner-text strong{font-size:14px;color:#042C53;font-weight:500}
+.banner-text span{font-size:11px;color:#185FA5}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.75rem 0}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Tamil Nadu Rebar Detailing Industry Market Research Report 2026, prepared by Muthuvel Vandimalaiyan</h2>
+
+<div class="cover">
+  <div class="cover-tag">Deep Market Research Report &nbsp;·&nbsp; 2026 Edition</div>
+  <div class="cover-h">Rebar Detailing Industry<br>Tamil Nadu, India</div>
+  <div class="cover-sub">Comprehensive analysis of market size, workforce composition, city distribution, salary benchmarks, software adoption, international market dependency, and 2030 growth forecasts.</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Research period</label><span>2020 – 2026</span></div>
+    <div class="cover-meta-item"><label>Forecast horizon</label><span>2030</span></div>
+    <div class="cover-meta-item"><label>Geographic scope</label><span>Tamil Nadu, India</span></div>
+    <div class="cover-meta-item"><label>Data compiled</label><span>May 2026</span></div>
+  </div>
+  <div class="cover-author">
+    <div class="cover-avatar">MV</div>
+    <div class="cover-author-info">
+      <label>Prepared by</label>
+      <strong>Muthuvel Vandimalaiyan</strong>
+      <span>Independent Industry Researcher &nbsp;·&nbsp; Rebar Detailing Sector</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 01</div>
+  <div class="sec-title">Industry size at a glance</div>
+  <div class="kpi-grid">
+    <div class="kpi kpi-accent"><div class="kpi-label">Companies (TN)</div><div class="kpi-val">185–230</div><div class="kpi-note">Registered + unregistered</div></div>
+    <div class="kpi kpi-accent"><div class="kpi-label">Workforce 2026</div><div class="kpi-val">~10,500</div><div class="kpi-note">Direct employment</div></div>
+    <div class="kpi kpi-accent"><div class="kpi-label">CAGR 2020–26</div><div class="kpi-val">14–17%</div><div class="kpi-note">Per annum</div></div>
+    <div class="kpi kpi-accent"><div class="kpi-label">Workforce 2030F</div><div class="kpi-val">~20,000</div><div class="kpi-note">Projected professionals</div></div>
+  </div>
+  <div class="chart-label">Workforce growth trajectory 2020 – 2030</div>
+  <div class="chart-wrap" style="height:230px"><canvas id="growthChart" role="img" aria-label="Line chart showing Tamil Nadu rebar detailing workforce growth from 3150 in 2020 to projected 20000 in 2030">Workforce grew from ~3,150 in 2020 to ~10,500 in 2026, projected to reach ~20,000 by 2030.</canvas></div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 02 &amp; 03</div>
+  <div class="sec-title">Workforce roles &amp; city distribution</div>
+  <div class="two">
+    <div>
+      <div class="chart-label">Workforce by role — 2026</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="roleChart" role="img" aria-label="Donut chart of workforce by role">Freshers 21%, Junior Detailers 23%, Senior Detailers 18%, Checkers 9%, BIM Modelers 5%, Estimators 7%, Leads 4%, PMs 3%, Freelancers 10%.</canvas></div>
+      <div class="legend" id="roleLegend"></div>
+    </div>
+    <div>
+      <div class="chart-label">City-wise market share</div>
+      <div class="bar-row"><div class="bar-lbl">Chennai</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:#185FA5"></div></div><div class="bar-pct">43%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Salem</div><div class="bar-track"><div class="bar-fill" style="width:27%;background:#185FA5"></div></div><div class="bar-pct">27%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Trichy</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#378ADD"></div></div><div class="bar-pct">10%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Coimbatore</div><div class="bar-track"><div class="bar-fill" style="width:6%;background:#378ADD"></div></div><div class="bar-pct">6%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Madurai</div><div class="bar-track"><div class="bar-fill" style="width:4%;background:#85B7EB"></div></div><div class="bar-pct">4%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Sivakasi</div><div class="bar-track"><div class="bar-fill" style="width:2.5%;background:#85B7EB"></div></div><div class="bar-pct">2.5%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Thanjavur</div><div class="bar-track"><div class="bar-fill" style="width:2%;background:#B5D4F4"></div></div><div class="bar-pct">2%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Others</div><div class="bar-track"><div class="bar-fill" style="width:5%;background:#B5D4F4"></div></div><div class="bar-pct">5%</div></div>
+      <div style="margin-top:.85rem;font-size:11px;color:var(--color-text-tertiary);line-height:1.5;padding:.6rem .75rem;background:var(--color-background-secondary);border-radius:6px"><i class="ti ti-map-pin" style="font-size:13px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>Salem's rise: ~40% lower real estate costs vs. Chennai, strong polytechnic graduate pool &amp; cluster network effect.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 05</div>
+  <div class="sec-title">International market dependency</div>
+  <div class="two">
+    <div>
+      <div class="chart-label">Project source mix by country</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="mktChart" role="img" aria-label="Doughnut chart of project source by country">USA 42%, UAE/GCC 22%, Canada 11%, UK 9%, Australia 6%, India Domestic 7%, Others 3%.</canvas></div>
+      <div class="legend" id="mktLegend"></div>
+    </div>
+    <div>
+      <div class="chart-label">Firms focused per market</div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>USA (ACI 318)</span><span>110–130 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:85%;background:#185FA5"></div></div>
+      </div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>UAE / GCC</span><span>55–70 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:52%;background:#1D9E75"></div></div>
+      </div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>Canada (ACI+CSA)</span><span>30–40 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:32%;background:#378ADD"></div></div>
+      </div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>UK (BS 8666)</span><span>25–35 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:27%;background:#85B7EB"></div></div>
+      </div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>Australia (AS 3600)</span><span>15–20 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:16%;background:#B5D4F4"></div></div>
+      </div>
+      <div style="margin-bottom:.65rem">
+        <div class="prog-label-row"><span>India domestic (IS 456)</span><span>40–60 firms</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:38%;background:#EF9F27"></div></div>
+      </div>
+      <div style="margin-top:.85rem;font-size:11px;color:var(--color-text-tertiary);line-height:1.5;padding:.6rem .75rem;background:#E1F5EE;border-radius:6px;color:#085041"><i class="ti ti-trending-up" style="font-size:13px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>GCC rising: US-only firms in 2020 now report 30–40% GCC pipeline, reducing cyclical risk.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 06</div>
+  <div class="sec-title">Software adoption rates</div>
+  <div class="two">
+    <div>
+      <div class="chart-label">Adoption % across TN firms</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="swChart" role="img" aria-label="Horizontal bar chart of software adoption">AutoCAD 92%, RebarCAD 77%, ASA Estimation 40%, CADS RC 24%, Tekla Structures 21%, Revit 15%, BIM workflow overall 25%.</canvas></div>
+    </div>
+    <div>
+      <div class="chart-label">Tekla adoption growth 2021–2026</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="teklaChart" role="img" aria-label="Line chart of Tekla adoption growth">Tekla adoption grew from 5% in 2021 to 21% in 2026, with demand growing 35% YoY.</canvas></div>
+      <div style="margin-top:.75rem;padding:.7rem .85rem;background:#EAF3DE;border-radius:6px">
+        <div style="font-size:12px;font-weight:500;color:#27500A;margin-bottom:.25rem"><i class="ti ti-arrow-up-right" style="font-size:14px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>BIM/Tekla premium</div>
+        <div style="font-size:12px;color:#3B6D11;line-height:1.5">Firms transitioning to BIM command <strong>20–35% higher billing rates</strong>, creating a two-tier market.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 07</div>
+  <div class="sec-title">Salary benchmarks — 2026</div>
+  <div class="chart-label" style="margin-bottom:.75rem">Monthly CTC ranges by role (Chennai mid-estimate)</div>
+  <div class="chart-wrap" style="height:280px"><canvas id="salaryChart" role="img" aria-label="Horizontal bar chart of salary ranges by role in Chennai">Fresher 17K, Junior 30K, Senior 3-6yr 49K, Senior 6-10yr 70K, Checker 60K, BIM Tekla 62K, Team Lead 82K, Project Coordinator 105K rupees per month.</canvas></div>
+  <div style="margin-top:1rem" class="chart-label">UAE-return salary premium over TN base</div>
+  <div class="two" style="margin-top:.5rem">
+    <div>
+      <div class="bar-row"><div class="bar-lbl">Junior (1–3yr)</div><div class="bar-track"><div class="bar-fill" style="width:40%;background:#EF9F27"></div></div><div class="bar-pct">+40%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Senior (3–6yr)</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#EF9F27"></div></div><div class="bar-pct">+50%</div></div>
+      <div class="bar-row"><div class="bar-lbl">BIM / Tekla</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#BA7517"></div></div><div class="bar-pct">+60%</div></div>
+    </div>
+    <div>
+      <div class="bar-row"><div class="bar-lbl">Team Lead</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:#BA7517"></div></div><div class="bar-pct">+55%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Project Coord.</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:#854F0B"></div></div><div class="bar-pct">+65%</div></div>
+      <div class="bar-row"><div class="bar-lbl">Checker / QC</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#EF9F27"></div></div><div class="bar-pct">+50%</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 09</div>
+  <div class="sec-title">Market challenges severity index</div>
+  <div class="chart-wrap" style="height:240px;margin-bottom:.75rem"><canvas id="chalChart" role="img" aria-label="Radar chart of market challenge severity">High Attrition 8.5, Salary Inflation 8.0, Talent Gap 8.0, BIM Disruption 7.5, Freelancer Competition 6.5, AI Threat 6.0, GCC Risk 5.5, Currency Risk 3.5 out of 10.</canvas></div>
+  <div class="two" style="margin-top:.5rem">
+    <div>
+      <div class="chal-row">
+        <div><span class="pill pill-red">8.5 High</span></div>
+        <div class="chal-body"><div class="chal-title">High attrition rate</div><div class="chal-desc">20–28% annual in Chennai; GCC recruiters poaching 3–5yr seniors aggressively.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-red">8.0 High</span></div>
+        <div class="chal-body"><div class="chal-title">Salary inflation</div><div class="chal-desc">BIM/Tekla specialists demand 40–60% premium; freshers expect ₹18K+ in Chennai.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-red">8.0 High</span></div>
+        <div class="chal-body"><div class="chal-title">Talent supply gap</div><div class="chal-desc">BIM/Tekla talent severely scarce; Salem spawning in-house Tekla academies.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-amber">7.5 Med</span></div>
+        <div class="chal-body"><div class="chal-title">BIM disruption</div><div class="chal-desc">~70% of firms still AutoCAD-only, losing UK/Australia contracts.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="chal-row">
+        <div><span class="pill pill-amber">6.5 Med</span></div>
+        <div class="chal-body"><div class="chal-title">Freelancer competition</div><div class="chal-desc">Solo detailers undercut firm rates by 30–50% for simple US-standard drawings.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-amber">6.0 Med</span></div>
+        <div class="chal-body"><div class="chal-title">AI / automation threat</div><div class="chal-desc">AI BBS automation may reduce entry-level headcount 15–25% by 2030.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-amber">5.5 Med</span></div>
+        <div class="chal-body"><div class="chal-title">GCC concentration risk</div><div class="chal-desc">Firms with 50–80% GCC exposure face oil-cycle revenue volatility.</div></div>
+      </div>
+      <div class="chal-row">
+        <div><span class="pill pill-green">3.5 Low</span></div>
+        <div class="chal-body"><div class="chal-title">Currency risk</div><div class="chal-desc">INR appreciation compresses USD-billed margins.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Section 10</div>
+  <div class="sec-title">2030 forecast</div>
+  <div class="forecast-grid">
+    <div class="fc-card"><div class="fc-year">2026 (now)</div><div class="fc-val">~10,500</div><div class="fc-label">Workforce</div></div>
+    <div class="fc-card"><div class="fc-year">2028</div><div class="fc-val">~15,000</div><div class="fc-label">Workforce</div></div>
+    <div class="fc-card highlight"><div class="fc-year">2030 forecast</div><div class="fc-val">~20,000</div><div class="fc-label">Workforce</div></div>
+    <div class="fc-card"><div class="fc-year">2026 (now)</div><div class="fc-val">25%</div><div class="fc-label">BIM-capable firms</div></div>
+    <div class="fc-card"><div class="fc-year">2028</div><div class="fc-val">46%</div><div class="fc-label">BIM-capable firms</div></div>
+    <div class="fc-card highlight"><div class="fc-year">2030 forecast</div><div class="fc-val">65%</div><div class="fc-label">BIM-capable firms</div></div>
+  </div>
+  <div class="chart-label">Key metrics: 2026 vs 2030</div>
+  <div class="chart-wrap" style="height:220px"><canvas id="forecastChart" role="img" aria-label="Grouped bar chart comparing 2026 vs 2030 metrics">Companies: 207 vs 360. Workforce thousands: 10.5 vs 20. BIM capable percent: 25 vs 65. Remote WFH percent: 30 vs 60.</canvas></div>
+</div>
+
+<div class="section">
+  <div class="sec-label">Tamil Nadu's competitive edge</div>
+  <div class="sec-title">Why TN dominates global rebar outsourcing</div>
+  <div class="adv-grid">
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-currency-rupee" aria-hidden="true"></i></div><div class="adv-title">Cost arbitrage</div><div class="adv-desc">Senior detailers at ₹42K–70K/mo vs. $6,000–9,000/mo US rates — a <strong>6–8× advantage</strong>.</div></div>
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-school" aria-hidden="true"></i></div><div class="adv-title">Deep talent pool</div><div class="adv-desc">~50,000 Diploma/BE Civil graduates annually; rebar absorbs 5–8% of technical graduates.</div></div>
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="adv-title">Time zone advantage</div><div class="adv-desc">IST enables US same-day turnaround — 10 PM IST work reaches US client by 11:30 AM CST.</div></div>
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-network" aria-hidden="true"></i></div><div class="adv-title">Salem cluster effect</div><div class="adv-desc">Concentrated cluster: faster hiring, lower attrition, standardised training, peer knowledge transfer.</div></div>
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-language" aria-hidden="true"></i></div><div class="adv-title">English proficiency</div><div class="adv-desc">Strong communication reduces client coordination friction across US, UK, UAE markets.</div></div>
+    <div class="adv-card"><div class="adv-icon"><i class="ti ti-medal" aria-hidden="true"></i></div><div class="adv-title">Proven track record</div><div class="adv-desc">Rebar D&D (est. 2008) processes ~175,000 tons / 20,000 shop drawings/yr at global scale.</div></div>
+  </div>
+</div>
+
+<div class="section" style="padding-bottom:.5rem">
+  <div class="prepared-banner">
+    <div class="banner-avatar">MV</div>
+    <div class="banner-text">
+      <label>Research prepared by</label>
+      <strong>Muthuvel Vandimalaiyan</strong>
+      <span>Independent Industry Researcher &nbsp;·&nbsp; Tamil Nadu Rebar Detailing Sector &nbsp;·&nbsp; May 2026</span>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--color-text-tertiary);line-height:1.7">
+    <strong style="color:var(--color-text-secondary);font-size:11px">Data sources:</strong> LinkedIn · Glassdoor · Indeed · Naukri · Jooble · SimplyHired · Company websites · MCA records · EasyLeadz · ZoomInfo · Global Steel Rebar Market Reports<br>
+    <strong style="color:var(--color-text-secondary);font-size:11px">Methodology:</strong> Bottom-up triangulation combining direct company headcount data, job posting multiplier analysis, city-level density analysis, and cross-validation against anchor companies.<br>
+    <strong style="color:var(--color-text-secondary);font-size:11px">Exclusions:</strong> Structural steel fabrication, pure civil drafting, MEP-only detailers, and general CAD firms without specific rebar capability.
+  </div>
+</div>
+
+<div class="report-footer">
+  <span><strong>Muthuvel Vandimalaiyan</strong> &nbsp;·&nbsp; Independent Researcher</span>
+  <span>Tamil Nadu Rebar Detailing Industry 2026 &nbsp;·&nbsp; Confidential Research</span>
+  <span class="watermark">Research Period 2020–2026 &nbsp;·&nbsp; Forecast to 2030</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const grid = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+const txt = isDark ? '#a0a09a' : '#888780';
+const txt2 = isDark ? '#c8c8c0' : '#444441';
+
+new Chart(document.getElementById('growthChart'), {
+  type: 'line',
+  data: {
+    labels: ['2020','2021','2022','2023','2024','2025','2026','2028','2030'],
+    datasets: [{
+      label: 'Workforce',
+      data: [3150,4000,5400,6750,8100,9250,10500,15000,20000],
+      borderColor: '#185FA5',
+      backgroundColor: isDark ? 'rgba(24,95,165,0.12)' : 'rgba(24,95,165,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 4,
+      pointBackgroundColor: '#185FA5',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 } } },
+      y: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 }, callback: v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v } }
+    }
+  }
+});
+
+const roleData = {
+  labels: ['Fresher','Junior','Senior','Checker','BIM Modeler','Estimator','Lead/PM','Freelancer'],
+  data: [21,23,18,9,5,7,7,10],
+  colors: ['#B5D4F4','#85B7EB','#378ADD','#185FA5','#0C447C','#1D9E75','#9FE1CB','#EF9F27']
+};
+new Chart(document.getElementById('roleChart'), {
+  type: 'doughnut',
+  data: { labels: roleData.labels, datasets: [{ data: roleData.data, backgroundColor: roleData.colors, borderWidth: 0, hoverOffset: 4 }] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: { legend: { display: false } }
+  }
+});
+const rl = document.getElementById('roleLegend');
+roleData.labels.forEach((l,i) => {
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="leg-sq" style="background:${roleData.colors[i]}"></span>${l} ${roleData.data[i]}%`;
+  rl.appendChild(s);
+});
+
+const mktColors = ['#0C447C','#085041','#185FA5','#378ADD','#85B7EB','#EF9F27','#B4B2A9'];
+const mktLabels = ['USA 42%','UAE/GCC 22%','Canada 11%','UK 9%','Australia 6%','India 7%','Others 3%'];
+new Chart(document.getElementById('mktChart'), {
+  type: 'doughnut',
+  data: { labels: mktLabels, datasets: [{ data: [42,22,11,9,6,7,3], backgroundColor: mktColors, borderWidth: 0, hoverOffset: 4 }] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: { legend: { display: false } }
+  }
+});
+const ml = document.getElementById('mktLegend');
+mktLabels.forEach((l,i) => {
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="leg-sq" style="background:${mktColors[i]}"></span>${l}`;
+  ml.appendChild(s);
+});
+
+new Chart(document.getElementById('swChart'), {
+  type: 'bar',
+  data: {
+    labels: ['AutoCAD','RebarCAD','ASA Estim.','CADS RC','Tekla','Revit','BIM (all)'],
+    datasets: [{
+      data: [92,77,40,24,21,15,25],
+      backgroundColor: ['#0C447C','#185FA5','#378ADD','#85B7EB','#1D9E75','#9FE1CB','#EF9F27'],
+      borderWidth: 0,
+      borderRadius: 3
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 }, callback: v => v+'%' }, max: 100 },
+      y: { grid: { display: false }, ticks: { color: txt2, font: { size: 11 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById('teklaChart'), {
+  type: 'line',
+  data: {
+    labels: ['2021','2022','2023','2024','2025','2026'],
+    datasets: [{
+      label: 'Tekla adoption %',
+      data: [5,8,12,15,18,21],
+      borderColor: '#1D9E75',
+      backgroundColor: isDark ? 'rgba(29,158,117,0.12)' : 'rgba(29,158,117,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointRadius: 4,
+      pointBackgroundColor: '#1D9E75',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 } } },
+      y: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 }, callback: v => v+'%' }, max: 30 }
+    }
+  }
+});
+
+new Chart(document.getElementById('salaryChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Fresher','Junior 1–3yr','Senior 3–6yr','Senior 6–10yr','Checker/QC','BIM/Tekla','Team Lead','Project Coord.'],
+    datasets: [{
+      label: 'Min (₹/mo)',
+      data: [14,22,38,55,45,45,65,80],
+      backgroundColor: '#B5D4F4',
+      borderWidth: 0,
+      borderRadius: 3
+    },{
+      label: 'Max (₹/mo)',
+      data: [20,38,60,85,75,80,100,130],
+      backgroundColor: '#185FA5',
+      borderWidth: 0,
+      borderRadius: 3
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 }, callback: v => '₹'+v+'K' }, stacked: false },
+      y: { grid: { display: false }, ticks: { color: txt2, font: { size: 11 } } }
+    }
+  }
+});
+const slg = document.createElement('div');
+slg.className = 'legend';
+slg.style.marginTop = '6px';
+slg.innerHTML = '<span><span class="leg-sq" style="background:#B5D4F4"></span>Min salary</span><span><span class="leg-sq" style="background:#185FA5"></span>Max salary (Chennai)</span>';
+document.getElementById('salaryChart').parentNode.after(slg);
+
+new Chart(document.getElementById('chalChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Attrition','Salary Inflation','Talent Gap','BIM Disruption','Freelancer Comp.','AI Threat','GCC Risk','Currency Risk'],
+    datasets: [{
+      label: 'Severity',
+      data: [8.5,8.0,8.0,7.5,6.5,6.0,5.5,3.5],
+      borderColor: '#185FA5',
+      backgroundColor: isDark ? 'rgba(24,95,165,0.18)' : 'rgba(24,95,165,0.1)',
+      borderWidth: 2,
+      pointBackgroundColor: '#185FA5',
+      pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        min: 0, max: 10,
+        ticks: { stepSize: 2, color: txt, font: { size: 10 }, backdropColor: 'transparent' },
+        grid: { color: grid },
+        pointLabels: { color: txt2, font: { size: 11 } }
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('forecastChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Companies (no.)','Workforce (×1000)','BIM-capable (%)','Remote WFH (%)'],
+    datasets: [{
+      label: '2026',
+      data: [207,10.5,25,30],
+      backgroundColor: '#85B7EB',
+      borderWidth: 0,
+      borderRadius: 3
+    },{
+      label: '2030 forecast',
+      data: [360,20,65,60],
+      backgroundColor: '#185FA5',
+      borderWidth: 0,
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: txt2, font: { size: 11 } } },
+      y: { grid: { color: grid }, ticks: { color: txt, font: { size: 11 } } }
+    }
+  }
+});
+const fg = document.createElement('div');
+fg.className = 'legend';
+fg.style.marginTop = '6px';
+fg.innerHTML = '<span><span class="leg-sq" style="background:#85B7EB"></span>2026 (current)</span><span><span class="leg-sq" style="background:#185FA5"></span>2030 forecast</span>';
+document.getElementById('forecastChart').parentNode.after(fg);
+</script>
